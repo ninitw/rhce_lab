@@ -1,0 +1,20 @@
+[control]
+workstation ansible_connection=containers.podman.podman
+
+[webservers]
+servera ansible_connection=containers.podman.podman
+serverb ansible_connection=containers.podman.podman
+
+[dbservers]
+serverc ansible_connection=containers.podman.podman
+serverd ansible_connection=containers.podman.podman
+
+[support]
+utility ansible_connection=containers.podman.podman
+
+[infrastructure]
+bastion ansible_connection=containers.podman.podman
+
+[rhel_nodes:children]
+webservers
+dbservers
